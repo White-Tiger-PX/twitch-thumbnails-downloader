@@ -33,13 +33,14 @@ def fetch_videos_and_update_thumbnails(user_id, headers):
     """Получает данные о последних видео пользователя и обновляет их обложки."""
     try:
         # Формируем URL с учетом параметра max_videos из конфига
-        url_videos = f"https://api.twitch.tv/helix/videos?user_id={user_id}&sort=time"
+        url_videos = f"https://api.twitch.tv/helix/videos?user_id={user_id}&type=archive&sort=time"
         url_videos += f"&first={config.max_videos}"
 
         response_videos = requests.get(url_videos, headers=headers, timeout=15)
         response_videos.raise_for_status()
         videos_data = response_videos.json().get("data", [])
 
+        videos_data = [video_data for video_data in videos_data if video_data.get("type") == "archive"]
         for video_data in videos_data:
             thumbnail_url = video_data.get('thumbnail_url', None)
 
