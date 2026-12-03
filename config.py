@@ -14,8 +14,8 @@ utc_offset_hours = 3
 # Число последних видео для загрузки обложек (14 - max)
 max_videos = 14
 
-# Каналы (ID можно получить через модуль get_twitch_user_id.py)
+# Каналы Twitch: числовые user ID можно получить через get_twitch_user_id.py.
 user_ids = [
-    "641972806",  # KaiCenat
-    "641972806"   # Bratishkinoff
+    "641972806",  # KaiCenat — https://www.twitch.tv/kaicenat
+    "99899949",   # bratishkinoff (BratishkinOFF) — https://www.twitch.tv/bratishkinoff
 ]
